@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c1610">
+<title>东周列国志 · 天下</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="screen-title" class="screen"></div>
+  <div id="screen-select" class="screen hidden"></div>
+
+  <div id="screen-game" class="screen hidden">
+    <header id="hud">
+      <div class="hud-id">
+        <span id="hudCrest" class="crest">周</span>
+        <div class="hud-text">
+          <div class="hud-title" id="hudTitle">晋国</div>
+          <div class="hud-date" id="hudDate">周襄王二十年 正月</div>
+        </div>
+      </div>
+      <div class="hud-res">
+        <div class="res"><span>金</span><b id="hudGold">0</b></div>
+        <div class="res"><span>粮</span><b id="hudFood">0</b></div>
+        <div class="res"><span>城</span><b id="hudCities">0/28</b></div>
+        <div class="res"><span>望</span><b id="hudPrestige">0</b></div>
+      </div>
+      <button id="btnEnd" data-a="endTurn">结束<br><small>回合</small></button>
+    </header>
+
+    <div id="mapWrap">
+      <canvas id="map"></canvas>
+      <div id="mapTools">
+        <button data-a="zoomIn" aria-label="放大">＋</button>
+        <button data-a="zoomOut" aria-label="缩小">－</button>
+        <button data-a="recenter" aria-label="全图">◎</button>
+      </div>
+      <div id="mapHint">双指缩放 · 点城议事</div>
+    </div>
+
+    <nav id="tabs">
+      <button class="tab active" data-a="tab" data-id="map"><i>舆</i><span>舆图</span></button>
+      <button class="tab" data-a="tab" data-id="internal"><i>政</i><span>内政</span></button>
+      <button class="tab" data-a="tab" data-id="generals"><i>将</i><span>武将</span></button>
+      <button class="tab" data-a="tab" data-id="diplomacy"><i>交</i><span>外交</span></button>
+      <button class="tab" data-a="tab" data-id="log"><i>史</i><span>纪事</span></button>
+    </nav>
+
+    <div id="panel" class="panel"></div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card" id="modalCard"></div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="overlay" class="overlay hidden"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script>
+window.qzBack = function(){
+  var m = document.getElementById('modal');
+  if (m && !m.classList.contains('hidden')) { closeModal(); return true; }
+  var p = document.getElementById('panel');
+  if (p && p.classList.contains('open')) { closePanel(); return true; }
+  return false;
+};
+</script>
+</body>
+</html>
